@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   ROOT TOKENS
+========================= */
+:root {
+  /* Brand */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-400: #ef4444;
+  --red-600: #dc2626;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+
+  --black: #000000;
+  --white: #ffffff;
+
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-300: #d4d4d4;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --gray-800: #262626;
+  --gray-900: #171717;
+
+  /* Semantic Theme */
+  --brand: var(--red-400);
+  --brand-dark: var(--red-600);
+  --brand-light: var(--red-50);
+
+  --surface: #ffffff;
+  --surface-raised: #fafafa;
+  --surface-muted: rgba(0, 0, 0, 0.03);
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-brand: rgba(239, 68, 68, 0.18);
+
+  --text-primary: #111111;
+  --text-muted: rgba(0, 0, 0, 0.68);
+  --text-faint: rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   BASE RESET
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* =========================
+   GLOBAL BACKGROUND
+========================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top left,
+      rgba(239, 68, 68, 0.08),
+      transparent 30%),
+    radial-gradient(circle at bottom right,
+      rgba(239, 68, 68, 0.05),
+      transparent 30%);
+}
+
+/* =========================
+   SCROLL OFFSET
+========================= */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+p {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* =========================
+   LINKS
+========================= */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.4);
+}
+
+/* =========================
+   SECTION WRAPPER
+========================= */
+.section-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 7rem 1.5rem;
+}
+
+/* =========================
+   PREMIUM GLASS CARD
+========================= */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+
+  border-radius: 24px;
+}
+
+.glass-card-hover {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border-color: rgba(239, 68, 68, 0.18);
+
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.1),
+    0 0 25px rgba(239, 68, 68, 0.08);
+}
+
+/* =========================
+   GRADIENT TEXT
+========================= */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #ef4444 0%,
+    #dc2626 50%,
+    #7f1d1d 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =========================
+   ACCENT GLOW
+========================= */
+.accent-glow {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.accent-glow:hover {
+  transform: translateY(-2px);
+}
+
+.accent-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.25),
+    rgba(220, 38, 38, 0.08)
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.accent-glow:hover::before {
+  opacity: 1;
+}
+
+/* =========================
+   EYEBROW LABEL
+========================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 0.72rem;
+  color: var(--brand);
+
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+}
+
+/* =========================
+   TAG / BADGE
+========================= */
+.tag {
+  display: inline-flex;
+  align-items: center;
+
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--brand);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+
+  border: 1px solid rgba(239, 68, 68, 0.14);
+
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: rgba(239, 68, 68, 0.15);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   BUTTON STYLE
+========================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 28px;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+  );
+
+  color: white;
+  font-weight: 600;
+
+  border: none;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(239, 68, 68, 0.28);
+}
+
+/* =========================
+   DIVIDER
+========================= */
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin: 0 2rem;
+}
+
+/* =========================
+   IMAGE SMOOTHNESS
+========================= */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================
+   SELECTION
+========================= */
+::selection {
+  background: rgba(239, 68, 68, 0.2);
+}
