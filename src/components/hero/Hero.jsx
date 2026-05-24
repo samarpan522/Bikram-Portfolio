@@ -171,9 +171,6 @@ export default function Hero() {
                 View Initiatives
               </button>
             </a>
-            <button className="border border-zinc-800 bg-zinc-950/40 hover:bg-zinc-950/80 text-zinc-100 font-extrabold px-10 py-5 rounded-xl backdrop-blur-sm transition-all duration-300">
-              Executive Brief
-            </button>
           </motion.div>
 
           {/* Staggered Tags */}

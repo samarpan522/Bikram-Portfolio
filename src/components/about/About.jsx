@@ -107,7 +107,7 @@ export default function About() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="flex items-center gap-4 mb-6">
               <span className="h-[2px] w-12 bg-red-600" />
-              <p className="text-red-500 font-mono text-[10px] tracking-[0.5em] uppercase font-bold">
+              <p className="text-red-500 font-mono text-[15px] tracking-[0.5em] uppercase font-bold">
                 System Architecture
               </p>
             </div>

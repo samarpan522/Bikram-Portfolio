@@ -9,7 +9,7 @@ export const cto = {
   bio: "Engineering leader with a track record of scaling platforms, building high-performance teams, and delivering measurable business impact across fintech, SaaS, and enterprise.",
   email: "bikram@archphaze.com",
   linkedin: "https://www.linkedin.com/in/bikram-adhikari-61716b240/",
-  github: "https://github.com/bikramkarki",
+  github: "#",
   availableFor: [
     "Advisory roles",
     "Board positions",
@@ -22,7 +22,7 @@ export const cto = {
 export const skillTags = ["Web Development", "PaaS", "SaaS", "Cloud", "DevOps"];
 
 export const heroStats = [
-  { label: "Services Live", value: "1+", sub: "Active service lines" },
+  { label: "Services Live", value: "6+", sub: "Active service lines" },
   { label: "Projects Delivered", value: "10+", sub: "Across all verticals" },
   { label: "Uptime SLA", value: "99.9%", sub: "Platform availability" },
   { label: "Active Clients", value: "3+", sub: "And growing" },
@@ -132,41 +132,36 @@ export const initiatives = [
     title: "Unified Client Portal (SaaS)",
     description:
       "Centralised dashboard for clients to manage hosting, email, billing, and support tickets across all service lines from a single authenticated interface.",
-    target: "Q3 2025",
-    targetLabel: "TARGET LAUNCH",
-    status: "In dev",
-    statusColor: "text-brand", // Using your brand red
+    target: "2026",
+    status: "LIVE",
+    isLive: true,
   },
-
   {
     tag: "AI / PRODUCT",
     title: "AI-Assisted Website Builder",
     description:
       "No-code / low-code platform enabling SMEs to build, host, and maintain professional sites with AI-guided design intelligence — fully integrated with our hosting stack.",
-    target: "2026",
-    targetLabel: "TARGET YEAR",
-    status: "Planned",
-    statusColor: "text-zinc-600",
+    target: "2027",
+    status: "PLANNED",
+    isLive: false,
   },
   {
     tag: "DEVELOPER TOOLS",
     title: "Developer PaaS Platform",
     description:
       "One-click deploy infrastructure for startups and dev teams — Git push deploys, managed database provisioning, live monitoring dashboards, and autoscaling out of the box.",
-    target: "Beta",
-    targetSub: "Q4 2025",
-    status: "In dev",
-    statusColor: "text-brand",
+    target: "2026",
+    status: "LIVE",
+    isLive: true,
   },
   {
     tag: "GROWTH",
     title: "SaaS Marketplace",
     description:
       "A curated marketplace of vetted third-party and in-house SaaS tools — subscription-managed, white-labelled, and bundled with our hosting and support ecosystem.",
-    target: "2027",
-    targetLabel: "TARGET YEAR",
-    status: "Planned",
-    statusColor: "text-zinc-600",
+    target: "2026",
+    status: "LIVE",
+    isLive: true,
   },
 ];
 

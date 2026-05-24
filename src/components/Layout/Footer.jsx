@@ -4,58 +4,69 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 md:py-16 px-6 border-t border-black/10 bg-white">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-10 md:gap-12">
-        {/* Left: Branding - Centered on mobile, Left-aligned on desktop */}
-        <div className="space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
+    <footer className="relative bg-white border-t border-zinc-200/80 py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-12 md:gap-6">
+        
+        {/* Left Side: Identity */}
+        <div className="flex flex-col items-center md:items-start space-y-4 text-center md:text-left">
           <div className="flex items-center gap-3">
-            <h2 className="text-xl md:text-2xl font-black tracking-tighter text-black uppercase">
-              {cto.name}
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-black uppercase">
+              {cto.name || "Bikram Adhikari"}
             </h2>
-            <span className="h-[16px] md:h-[20px] w-[2px] bg-red-600 rotate-12"></span>
-            <span className="text-red-600 text-[10px] md:text-xs tracking-[0.4em] font-bold uppercase">
-              CTO
+            
+            {/* Precision Skewed Divider */}
+            <span className="h-4 w-[2px] bg-red-600 transform skew-x-[-15deg] block" />
+            
+            <span className="text-red-600 text-[10px] md:text-xs tracking-[0.35em] font-black uppercase">
+              CEO
             </span>
           </div>
-          <p className="text-[9px] md:text-[10px] text-gray-500 uppercase tracking-[0.3em] font-medium max-w-[280px] md:max-w-[300px] leading-relaxed">
+          
+          <p className="text-[10px] text-zinc-400 uppercase tracking-[0.25em] font-bold leading-relaxed max-w-[290px] md:max-w-sm">
             Architecting Scalable Systems{" "}
             <span className="text-red-600">&</span> Leading Technical Strategy
           </p>
         </div>
 
-        {/* Right: Navigation & Legal */}
-        <div className="flex flex-col items-center md:items-end gap-6 md:gap-8 w-full md:w-auto">
-          {/* Nav links: Wrapped/Centered on mobile, spaced row on desktop */}
-          <nav className="flex flex-wrap justify-center gap-6 md:gap-10 text-[10px] md:text-[11px] uppercase tracking-widest font-bold">
+        {/* Right Side: Navigation & Editorial Meta */}
+        <div className="flex flex-col items-center md:items-end justify-between gap-6 md:gap-8 w-full md:w-auto">
+          
+          {/* Minimalist Nav Link Cluster */}
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[10px] md:text-[11px] uppercase tracking-[0.25em] font-black">
             <a
               href={`mailto:${cto.email}`}
-              className="text-black hover:text-red-600 transition-colors duration-300"
+              className="text-zinc-900 hover:text-red-600 transition-colors duration-200"
             >
               Contact
             </a>
             <a
               href={cto.linkedin}
-              className="text-black hover:text-red-600 transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-900 hover:text-red-600 transition-colors duration-200"
             >
               LinkedIn
             </a>
             <a
               href={cto.github}
-              className="text-black hover:text-red-600 transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-900 hover:text-red-600 transition-colors duration-200"
             >
               Architecture
             </a>
           </nav>
 
-          {/* Copyright: Center border/text on mobile */}
-          <div className="text-center md:text-right border-t border-black/5 pt-6 md:pt-4 w-full">
-            <p className="text-black/40 font-medium text-[9px] md:text-[10px] tracking-[0.2em] uppercase">
-              © {currentYear} ·{" "}
-              <span className="text-red-600 font-bold">
+          {/* Clean Meta Group without structural layout shifts */}
+          <div className="text-center md:text-right text-[10px] font-bold tracking-[0.25em] uppercase text-zinc-400">
+            <p>
+              © {currentYear} <span className="text-zinc-200 mx-1.5">•</span>{" "}
+              <span className="text-red-600 font-black">
                 Built with Precision
               </span>
             </p>
           </div>
+
         </div>
       </div>
     </footer>

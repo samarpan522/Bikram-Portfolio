@@ -7,10 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "inspect-icons": "node tools/check-icons.mjs",
+    "list-lucide": "node tools/inspect-lucide.mjs",
+    "search-icons": "node tools/search-icon-names.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
+    "lucide-react": "^1.16.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-intersection-observer": "^10.0.3"
